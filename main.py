@@ -129,7 +129,7 @@ class Bot:
         # One stderr line per 240 bars, so a local replay shows the equity
         # curve and trade count as it goes.
         if self.bars % 240 == 0:
-            print("bar %d: equity $%.2f, %d trades sent"
+            print("bar %d: equity $%.2f, %d trades in trailing 240 bars"
                   % (self.bars, state.equity / 1_000_000, len(self.trade_bars)),
                   file=sys.stderr)
         # A fill reported rejected means the order it names never traded: take
@@ -189,7 +189,7 @@ class Bot:
         behind = len(self.trade_bars) < need
         deficit = need - len(self.trade_bars)
 
-        # --- pace sleeve: stay on the 22-trades-per-240-bars pace ---
+        # --- pace sleeve: stay on the 24-trades-per-240-bars pace ---
         # Only ever runs while the bot is otherwise flat and the core is off,
         # so a pace slice can never disturb the core's position or its stop.
         if self.pacer_on:

@@ -24,7 +24,7 @@ Official `grade-local` (process driver, kit's replay harness, fees + slippage + 
 | **Win rate** | 15.0% of round trips |
 | **Max drawdown** | 2.37% (limit 25%) |
 | **Fees paid** | $8.65 (net P&L at 2x fees still +$2.23) |
-| **Determinism** | `result_sha256 a25cb9e23e6b493eab77dfd8c310f2672eaecfba58edfd7378960581d70bcc8c`, L1 regrade reproduced byte for byte |
+| **Determinism** | `action_log_sha256 f32491216fba8a07ca62c14a8561248d9c032a1aefffb524ed96cba69a5a1fd1` reproduced byte for byte across two executions (L1 regrade) — the action log is the stable determinism proof; `result_sha256` is environment-sensitive (it carries the grader's Node version) and is not quoted here |
 
 Per 4-hour block (240 bars): −$10.99/26 trades, −$6.09/26, +$4.79/25, +$4.19/26, +$14.20/26, +$6.39/26. Every block clears the 20-trade guardrail with margin. The old bot's parameters (5-bar momentum +25/−30 bps, 30 bps trail, no trend filter, no churn) lose **−$15.53** on this dev window, so the strategy was re-tuned here, not copied: the winning parameters sit on a plateau — buy +25…+45 bps with a 100 bps trail all clear +$5.88…+$11.24, and the 100 bps trail column stays profitable for every 60-bar filter from −20 to +20 bps. The profit concentrates in the trending blocks; quiet blocks cost the pace sleeve's round-trip fees. The edge is small and the market is noisy — this is a momentum bet, not a guarantee.
 
